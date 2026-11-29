@@ -2,9 +2,7 @@ import java.io.File;
 import java.io.PrintWriter;
 import java.util.Scanner;
 
-// Task 5 (Danya): keeps all the data in ARRAYS and saves it to text files
-// in the "data" folder, so nothing is lost when the program closes.
-// Each line in a file is one object, with its values separated by |
+
 public class DataStore {
 
     // arrays of objects: empty slots are null (Lecture 11)
@@ -17,9 +15,9 @@ public class DataStore {
     PurchaseOrder[] orders = new PurchaseOrder[200];
     int orderCount = 0;
 
-    // ---------- add / remove / find ----------
+   
 
-    // each add returns false if the array is full
+   
     public boolean addUser(User u) {
         if (userCount == users.length)
             return false;
@@ -44,7 +42,7 @@ public class DataStore {
         return true;
     }
 
-    // moves every product after "index" one slot to the left
+   
     public void removeProduct(int index) {
         for (int i = index; i < productCount - 1; i++)
             products[i] = products[i + 1];
@@ -75,7 +73,7 @@ public class DataStore {
         return false;
     }
 
-    // biggest order number + 1 (like findMax in Lecture 11)
+   
     public int nextOrderId() {
         int max = 0;
         for (int i = 0; i < orderCount; i++) {
@@ -85,7 +83,7 @@ public class DataStore {
         return max + 1;
     }
 
-    // ---------- load ----------
+   
 
     public void load() {
         loadUsers();
@@ -158,7 +156,7 @@ public class DataStore {
         }
     }
 
-    // ---------- save ----------
+
 
     public void save() {
         new File("data").mkdirs();
@@ -191,7 +189,7 @@ public class DataStore {
         }
     }
 
-    // ---------- demo data for the first run ----------
+   
 
     private void addSampleProducts() {
         addProduct(new Product("BAG001", "Classic Tote Bag", "Black canvas tote",
