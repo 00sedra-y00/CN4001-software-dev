@@ -5,7 +5,7 @@ import java.util.Scanner;
 
 public class DataStore {
 
-    // arrays of objects: empty slots are null (Lecture 11)
+   
     User[] users = new User[20];
     int userCount = 0;
 
