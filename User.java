@@ -9,7 +9,7 @@ public class User {
     int failedAttempts;
     long lockedUntil;     
 
-    // 2. Constructor
+
     public User(String username, String passwordHash, String salt, String role) {
         this.username = username;
         this.passwordHash = passwordHash;
@@ -19,7 +19,7 @@ public class User {
         this.lockedUntil = 0;
     }
 
-    // 3. Methods
+ 
     public boolean isOwner() {
         return role.equals("OWNER");
     }
