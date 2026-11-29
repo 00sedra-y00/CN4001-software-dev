@@ -1,9 +1,6 @@
 import java.util.Scanner;
 
-// Task 2 (Fer3on): one Scanner for the whole program, and safe input methods.
-// Asking again after a wrong answer is "a line", so it uses a LOOP (Lecture 8: rule of thumb).
-// Checking the characters of a String uses RECURSION: look at the first character,
-// then recurse on the rest (Lecture 8: occurs).
+
 public class InputHelper {
 
     Scanner scanner;
@@ -12,9 +9,8 @@ public class InputHelper {
         scanner = new Scanner(System.in);
     }
 
-    // ---------- reading input (loops: keep asking until the answer is valid) ----------
-
-    // reads one line of text
+   
+    
     public String readLine(String prompt) {
         System.out.print(prompt);
         if (!scanner.hasNextLine()) {
@@ -24,7 +20,7 @@ public class InputHelper {
         return scanner.nextLine().trim();
     }
 
-    // text that cannot be empty and cannot contain | (we use | in the save files)
+   
     public String readText(String prompt) {
         while (true) {
             String text = readLine(prompt);
@@ -40,7 +36,7 @@ public class InputHelper {
         }
     }
 
-    // any whole number
+    
     public int readInt(String prompt) {
         while (true) {
             String text = readLine(prompt);
@@ -52,7 +48,7 @@ public class InputHelper {
         }
     }
 
-    // a whole number from min to max (used for menu choices)
+   
     public int readIntInRange(String prompt, int min, int max) {
         while (true) {
             int value = readInt(prompt);
@@ -62,7 +58,7 @@ public class InputHelper {
         }
     }
 
-    // 0 or more (stock quantity, minimum level)
+    
     public int readNonNegativeInt(String prompt) {
         while (true) {
             int value = readInt(prompt);
@@ -75,7 +71,7 @@ public class InputHelper {
         }
     }
 
-    // 1 or more (order quantities)
+   
     public int readPositiveInt(String prompt) {
         while (true) {
             int value = readInt(prompt);
@@ -88,7 +84,7 @@ public class InputHelper {
         }
     }
 
-    // a price greater than zero
+    
     public double readPositiveDouble(String prompt) {
         while (true) {
             String text = readLine(prompt);
@@ -103,7 +99,7 @@ public class InputHelper {
         }
     }
 
-    // phone number: 8 to 15 digits only, for example 01012345678
+    
     public String readPhone(String prompt) {
         while (true) {
             String phone = readLine(prompt);
@@ -113,7 +109,7 @@ public class InputHelper {
         }
     }
 
-    // true for y, false for n
+   
     public boolean readYesNo(String prompt) {
         while (true) {
             String answer = readLine(prompt + " (y/n): ").toLowerCase();
@@ -130,50 +126,45 @@ public class InputHelper {
         }
     }
 
-    // ---------- recursion on Strings (Lecture 8) ----------
-    // Each one: anchor = the empty String, recursive step = s.substring(1).
-    // Every call makes the String one character shorter, so the anchor is always reached.
-
-    // does character c occur in s?
+    
     public static boolean occurs(char c, String s) {
         if (s.isEmpty())
-            return false;                       // anchor 1
+            return false;                       
         if (c == s.charAt(0))
-            return true;                        // anchor 2
-        return occurs(c, s.substring(1));       // recursive step
+            return true;                        
+        return occurs(c, s.substring(1));       
     }
 
-    // is every character a digit?
+   
     public static boolean allDigits(String s) {
         if (s.isEmpty())
-            return true;                                        // anchor
+            return true;                                       
         if (!Character.isDigit(s.charAt(0)))
             return false;
-        return allDigits(s.substring(1));                       // recursive step
+        return allDigits(s.substring(1));                     
     }
 
-    // does s contain at least one digit?
+   
     public static boolean hasDigit(String s) {
         if (s.isEmpty())
-            return false;                                       // anchor
-        if (Character.isDigit(s.charAt(0)))
+            return false;                                       
             return true;
-        return hasDigit(s.substring(1));                        // recursive step
+        return hasDigit(s.substring(1));                        
     }
 
-    // does s contain at least one letter?
+   
     public static boolean hasLetter(String s) {
         if (s.isEmpty())
-            return false;                                       // anchor
+            return false;                                       
         if (Character.isLetter(s.charAt(0)))
             return true;
-        return hasLetter(s.substring(1));                       // recursive step
+        return hasLetter(s.substring(1));                       
     }
 
-    // is every character a letter, a digit, or the one extra character allowed?
+   
     public static boolean allLettersDigitsOr(char extra, String s) {
         if (s.isEmpty())
-            return true;                                        // anchor
+            return true;                                        
         char c = s.charAt(0);
         if (!Character.isLetterOrDigit(c) && c != extra)
             return false;
