@@ -24,7 +24,7 @@ public class InputHelper {
     public String readText(String prompt) {
         while (true) {
             String text = readLine(prompt);
-            // check the length FIRST, so the recursion below is never deeper than 100 calls
+           
             if (text.isEmpty())
                 System.out.println("This field cannot be empty.");
             else if (text.length() > 100)
