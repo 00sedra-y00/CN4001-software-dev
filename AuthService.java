@@ -1,5 +1,4 @@
-// Task 1 (Sedra): the login rules - registration, checking passwords,
-// locking the account after 3 wrong tries, and logout.
+
 public class AuthService {
 
     DataStore store;
