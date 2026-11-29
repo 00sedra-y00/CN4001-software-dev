@@ -2,17 +2,17 @@
 public class AuthService {
 
     DataStore store;
-    User currentUser;     // null when nobody is logged in
+    User currentUser;   
 
     public AuthService(DataStore store) {
         this.store = store;
         this.currentUser = null;
     }
 
-    // ---------- checks (each returns an error message, or null if OK) ----------
+    
 
     public String checkUsername(String username) {
-        // length first: this also keeps the recursion short (Lecture 8, rule 3)
+        
         if (username.length() < 3 || username.length() > 20)
             return "Username must be 3 to 20 characters.";
 
@@ -31,7 +31,7 @@ public class AuthService {
         if (password.length() > 64)
             return "Password must be at most 64 characters.";
 
-        // recursive String checks from InputHelper (Lecture 8: occurs)
+        
         if (InputHelper.occurs(' ', password))
             return "Password cannot contain spaces.";
         if (!InputHelper.hasLetter(password) || !InputHelper.hasDigit(password))
@@ -40,16 +40,16 @@ public class AuthService {
         return null;
     }
 
-    // ---------- registration ----------
+  
 
-    // the very first account is always the Owner
+    
     public String registerFirstOwner(String username, String password) {
         if (store.userCount > 0)
             return "The owner account already exists.";
         return addUser(username, password, "OWNER");
     }
 
-    // after that, only a logged-in Owner can add users
+   
     public String registerUser(String username, String password, String role) {
         if (!isOwner())
             return "Only the owner can add new users.";
@@ -74,13 +74,13 @@ public class AuthService {
         return null;
     }
 
-    // ---------- login / logout ----------
+    
 
-    // returns null if the login worked, otherwise a safe message to show
+ 
     public String login(String username, String password) {
         User u = findUser(username);
 
-        // same message for a wrong username or a wrong password
+        
         if (u == null)
             return "Invalid username or password.";
 
@@ -90,7 +90,7 @@ public class AuthService {
         if (!PasswordUtil.matches(password, u.salt, u.passwordHash)) {
             u.failedAttempts++;
             if (u.failedAttempts >= 3) {
-                u.lockedUntil = System.currentTimeMillis() + 15 * 60 * 1000;   // 15 minutes
+                u.lockedUntil = System.currentTimeMillis() + 15 * 60 * 1000;   
                 u.failedAttempts = 0;
                 return "Too many failed attempts. Account locked for 15 minutes.";
             }
