@@ -1,4 +1,4 @@
-
+// Task 5 (Danya): Feature 3 - Dashboard and reports.
 public class Dashboard {
 
     DataStore store;
@@ -40,13 +40,13 @@ public class Dashboard {
         showOrderTable();
     }
 
-   
+    // RECURSION: value of this product + value of all the products after it
     public static double totalValue(Product[] arr, int count, int index) {
         if (index < 0 || count > arr.length)
-            return 0;                                                       
+            return 0;                                                       // guard (Lecture 8, rule 1)
         if (index >= count)
-            return 0;                                                      
-        return arr[index].stockValue() + totalValue(arr, count, index + 1); 
+            return 0;                                                       // base case
+        return arr[index].stockValue() + totalValue(arr, count, index + 1); // recursive step
     }
 
     public int countLowStock() {
@@ -58,7 +58,7 @@ public class Dashboard {
         return count;
     }
 
-  
+    // the product with the highest stock value (like findMax in Lecture 11)
     public Product mostValuable() {
         if (store.productCount == 0)
             return null;
@@ -70,7 +70,9 @@ public class Dashboard {
         return max;
     }
 
-  
+    // ---------- 2-D array: orders per product and status (Lecture 12) ----------
+
+    // row i = product i, column j = status j, each cell = how many orders
     public int[][] buildOrderTable(String[] statuses) {
         int[][] table = new int[store.productCount][statuses.length];   // all 0 at the start
 
@@ -85,7 +87,7 @@ public class Dashboard {
         return table;
     }
 
-  
+    // one total per row (rowSums from Lecture 12)
     public static int[] rowSums(int[][] arr) {
         int[] sums = new int[arr.length];
         for (int i = 0; i < arr.length; i++)
